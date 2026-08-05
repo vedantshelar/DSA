@@ -1,0 +1,158 @@
+:root{
+    --primary:#6c63ff;
+    --secondary:#4f46e5;
+    --success:#00c896;
+    --bg1:#141e30;
+    --bg2:#243b55;
+    --white:#fff;
+    --glass:rgba(255,255,255,.12);
+    --border:rgba(255,255,255,.2);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Poppins",sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:30px;
+    background:linear-gradient(135deg,var(--bg1),var(--bg2));
+}
+
+.container{
+    width:1100px;
+    max-width:100%;
+}
+
+header{
+    text-align:center;
+    color:var(--white);
+    margin-bottom:35px;
+}
+
+header h1{
+    font-size:38px;
+    margin-bottom:10px;
+}
+
+header p{
+    font-size:17px;
+    opacity:.9;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:var(--glass);
+    backdrop-filter:blur(12px);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:25px;
+    color:var(--white);
+    box-shadow:0 10px 25px rgba(0,0,0,.25);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card h2{
+    font-size:22px;
+    margin-bottom:12px;
+    color:#ffd54f;
+}
+
+.card p{
+    margin-bottom:18px;
+    opacity:.9;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin-bottom:12px;
+    border:none;
+    outline:none;
+    border-radius:10px;
+    font-size:15px;
+}
+
+input:focus{
+    box-shadow:0 0 8px #6c63ff;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:16px;
+    font-weight:bold;
+    background:var(--primary);
+    color:var(--white);
+    transition:.3s;
+}
+
+button:hover{
+    background:var(--secondary);
+    transform:scale(1.03);
+}
+
+.output{
+    margin-top:35px;
+    background:var(--glass);
+    border:1px solid var(--border);
+    backdrop-filter:blur(12px);
+    border-radius:18px;
+    padding:25px;
+    color:var(--white);
+    box-shadow:0 10px 25px rgba(0,0,0,.25);
+}
+
+.output h2{
+    color:#00e5ff;
+    margin-bottom:15px;
+}
+
+#result{
+    font-size:20px;
+    color:#ffe082;
+    word-break:break-word;
+}
+
+.fa-solid{
+    margin-right:8px;
+}
+
+@media(max-width:768px){
+
+    header h1{
+        font-size:28px;
+    }
+
+    .cards{
+        grid-template-columns:1fr;
+    }
+
+    .card,
+    .output{
+        padding:20px;
+    }
+
+    #result{
+        font-size:18px;
+    }
+
+}
