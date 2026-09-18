@@ -1,20 +1,32 @@
-import java.util.LinkedList;
+import java.util.ArrayList;
+import java.util.Stack;
 
-public class JavaBasics{
-  public static void main(String args[]){
+public class JavaBasics {
 
-    LinkedList<Integer> ll = new LinkedList<>();
+public static int[] findNextGreater(int arr[]){
+  Stack<Integer> stack = new Stack<>();
+  int[] list = new int[arr.length];
 
-    ll.add(1);
-    ll.add(2);
-    ll.add(3);
-    ll.addFirst(4);
-    ll.addLast(5);
-    ll.add(1,0);
-    ll.set(2, 11);
+  for(int i=arr.length-1;i>=0;i--){
+    while (!stack.isEmpty() && arr[stack.peek()]<=arr[i]) {
+        stack.pop();
+    }
+    if(stack.isEmpty()){
+      list[i]=-1;
+      stack.push(i);
+    }else{
+      list[i] = arr[stack.peek()];
+      stack.push(i);
+    }
+  }
+  return list;
+}
+  public static void main(String[] args) {
+    int arr[] = {6,8,0,1,3};
+    int list[] = findNextGreater(arr);
 
-    System.out.println(ll.size());
-
-    
+    for(int i=0;i<list.length;i++){
+      System.out.print(list[i]+", ");
+    }
   }
 }
