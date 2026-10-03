@@ -48,9 +48,6 @@ public class StackUsingTwoQueue {
             int data =-1;
             while (!queue2.isEmpty()) {
                 data = queue2.remove();
-                if(queue2.isEmpty()){
-                    return data;
-                }
                 queue1.add(data);
             }
             return  data;
