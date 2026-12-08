@@ -1,0 +1,38 @@
+   public static class Info{
+        Node node;
+        int hd;
+
+        public Info(Node node,int hd){
+            this.node = node;
+            this.hd = hd;
+        }
+    }
+
+    public static void topView(Node rootNode){
+        HashMap<Integer,Node> map = new HashMap<>();
+        Queue<Info> queue = new LinkedList<>();
+        int min = 0;
+        int max = 0;
+        queue.add(new Info(rootNode, 0));
+
+        while (!queue.isEmpty()) {
+            Info currInfo = queue.remove();
+
+            if(currInfo.node!=null){
+                if(!map.containsKey(currInfo.hd)){
+                    map.put(currInfo.hd, currInfo.node);
+                }
+                queue.add(new Info(currInfo.node.left, currInfo.hd-1));
+                queue.add(new Info(currInfo.node.right, currInfo.hd+1));
+
+                min = Math.min(min, currInfo.hd);
+                max = Math.max(max, currInfo.hd);
+            }
+        }
+
+        for(int i=min;i<=max;i++){
+            if(map.containsKey(i)){
+                System.out.print(map.get(i).data+" ");
+            }
+        }
+    }
