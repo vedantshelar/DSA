@@ -1,0 +1,48 @@
+    public static void lowestCommonAncestor(Node root,int val1,int val2){
+
+        ArrayList<Integer> path1 = getPath(root, val1, new ArrayList<>());
+        ArrayList<Integer> path2 = getPath(root, val2, new ArrayList<>());
+
+        int i =0;
+        int j =0;
+
+        if(path1.size()==0 || path2.size()==0){
+            System.out.println("No Answer");
+        }
+
+        while (i<=path1.size()-1 && j<=path2.size()-1) {
+            if(path1.get(i)==path2.get(j)){
+                i++;
+                j++;
+            }else{
+                break;
+            }
+        }
+
+        System.out.println("Lowest Common Ancestor is : "+path1.get(i-1));
+    }
+
+    public static ArrayList<Integer> getPath(Node root,int value,ArrayList<Integer> list){
+        if(root==null){
+            return null;
+        }
+
+        if(root.data==value){
+            list.add(root.data);
+            return list;
+        }
+
+        list.add(root.data);
+        if(getPath(root.left, value, list)!=null){
+            return list;
+        }
+        list.remove(list.size()-1);
+
+        list.add(root.data);
+        if(getPath(root.right, value, list)!=null){
+            return list;
+        }
+        list.remove(list.size()-1);
+
+        return null;
+    }
