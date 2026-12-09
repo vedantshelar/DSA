@@ -1,0 +1,26 @@
+    public static Node lowestCommonAncestor2(Node root,int val1,int val2){
+        if(root==null){
+            return root;
+        }
+
+        if(root.data==val1 || root.data==val2){
+            return root;
+        }
+
+        Node leftLCA = lowestCommonAncestor2(root.left, val1, val2);
+        Node rightLCA = lowestCommonAncestor2(root.right, val1, val2);
+
+        if(leftLCA!=null && rightLCA!=null){
+            return root;
+        }
+
+        if(rightLCA==null){
+            return leftLCA;
+        }
+
+        if(leftLCA==null){
+            return rightLCA;
+        }
+
+        return null;
+    }
