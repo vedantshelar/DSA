@@ -1,0 +1,16 @@
+  public static int transformToSumTree(Node root){
+
+       if(root==null){
+        return 0;
+       }
+
+       int oldRootVal = root.data;
+
+       int leftSum = transformToSumTree(root.left);
+       int rightSum = transformToSumTree(root.right);
+
+       root.data = leftSum + rightSum;
+
+       return leftSum + rightSum + oldRootVal;
+
+    }
