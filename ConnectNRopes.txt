@@ -1,0 +1,32 @@
+import java.util.*;
+
+class Solution {
+    public int minCost(int[] arr) {
+
+
+        int totalCost = 0;
+            
+        if(arr.length==1){
+            return totalCost;
+        }
+        
+        PriorityQueue<Integer> pq = new PriorityQueue<>();
+        
+        for(int i=0;i<arr.length;i++){
+            pq.add(arr[i]);
+        }
+        
+        while(!pq.isEmpty()){
+            int rope1 = pq.remove();
+            int rope2 = pq.remove();
+            int currCost = rope1 + rope2;
+            totalCost += currCost;
+            if(!pq.isEmpty()){
+                pq.add(currCost);
+            }
+        }
+        
+        return totalCost;
+        
+    }
+}
