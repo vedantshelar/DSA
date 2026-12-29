@@ -1,0 +1,66 @@
+Problem : 
+
+Given a rod of length n inches and an array price[], where price[i] denotes the value of a piece of length i (1-based Index). Determine the maximum value obtainable by cutting up the rod and selling the pieces.
+
+Note: The value of n is equal to the size of price array.
+
+Example:
+
+Input: price[] = [1, 5, 8, 9, 10, 17, 17, 20]
+Output: 22
+Explanation: The maximum obtainable value is 22 by cutting in two pieces of lengths 2 and 6, i.e., 5 + 17 = 22.
+
+Input: price[] = [3, 5, 8, 9, 10, 17, 17, 20]
+Output: 24
+Explanation: The maximum obtainable value is 24 by cutting the rod into 8 pieces of length 1, i.e, 8*price[1] = 8*3 = 24.
+
+Input: price[] = [3]
+Output: 3
+Explanation: There is only 1 way to pick a piece of length 1.
+
+Code : 
+
+class Solution {
+
+  public int cutRodHelper(int[] price, int n, int i,int[][] dp) {
+
+    if (n == 0) {
+      return 0;
+    }
+
+    if (i == 0) {
+      return n*price[i];
+    }
+
+    int currRodLen = i + 1;
+    
+    if(dp[i][n]!=-1){
+        return dp[i][n];
+    }
+
+    if (currRodLen <= n) {
+      int val1 = price[i] + cutRodHelper(price, n - currRodLen, i,dp);
+      int val2 = cutRodHelper(price, n, i - 1,dp);
+      int max = Math.max(val1, val2);
+      dp[i][n] = max;
+      return max;
+    } else {
+      int max = cutRodHelper(price, n, i - 1,dp);
+      dp[i][n] = max;
+      return max;
+    }
+  }
+
+  public int cutRod(int[] price) {
+    // code here
+    int n = price.length;
+    int dp[][] = new int[n][n+1];
+    
+    for(int i=0;i<dp.length;i++){
+        for(int j=0;j<dp[i].length;j++){
+            dp[i][j] = -1;
+        }
+    }
+    return cutRodHelper(price, n, n - 1,dp);
+  }
+}
